@@ -1,0 +1,432 @@
+/* ─────────────────────────────────────────
+   VARIABLES & RESET
+───────────────────────────────────────── */
+:root {
+  --bg:         #0d0d0f;
+  --surface:    #16161a;
+  --surface2:   #1e1e24;
+  --border:     rgba(255,255,255,0.07);
+  --accent:     #c8f135;
+  --accent-dim: rgba(200,241,53,0.12);
+  --text:       #f0efeb;
+  --text-muted: #6b6b72;
+  --text-mid:   #a0a0a8;
+  --danger:     #ff5c5c;
+  --done-color: #3a3a42;
+  --radius:     16px;
+  --radius-sm:  10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ─────────────────────────────────────────
+   BACKGROUND BLOBS
+───────────────────────────────────────── */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+.blob-1 {
+  width: 420px; height: 420px;
+  background: var(--accent);
+  top: -120px; right: -100px;
+}
+.blob-2 {
+  width: 300px; height: 300px;
+  background: #6135f1;
+  bottom: 80px; left: -80px;
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.header-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.header-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.0;
+  color: var(--text);
+  margin-bottom: 1.8rem;
+}
+
+.header-title em {
+  font-style: normal;
+  color: var(--accent);
+  display: inline-block;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────
+   STATS
+───────────────────────────────────────── */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-number.accent { color: var(--accent); }
+.stat-number.muted  { color: var(--text-muted); }
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   PROGRESS BAR
+───────────────────────────────────────── */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+
+.progress-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ─────────────────────────────────────────
+   ADD FORM
+───────────────────────────────────────── */
+.add-form {
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 6px 6px 18px;
+  transition: border-color 0.2s;
+}
+
+.input-group:focus-within {
+  border-color: var(--accent);
+}
+
+.input-group input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 0;
+}
+
+.input-group input::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.btn-add {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-add svg {
+  width: 18px; height: 18px;
+  color: #0d0d0f;
+  stroke: #0d0d0f;
+}
+
+.btn-add:hover {
+  transform: scale(1.07);
+  background: #d9ff4d;
+}
+
+.btn-add:active { transform: scale(0.96); }
+
+/* ─────────────────────────────────────────
+   TASK CARDS
+───────────────────────────────────────── */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color 0.2s, transform 0.15s, background 0.2s;
+  cursor: default;
+}
+
+.task-card:hover {
+  border-color: rgba(255,255,255,0.14);
+  transform: translateX(3px);
+}
+
+.task-card.task-done {
+  background: var(--surface2);
+  opacity: 0.55;
+}
+
+/* Check button */
+.task-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.task-check:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.task-done .task-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-done .task-check svg {
+  width: 12px; height: 12px;
+  stroke: #0d0d0f;
+}
+
+/* Title */
+.task-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.task-done .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Date */
+.task-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 300;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+/* Delete */
+.task-delete {
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.task-delete svg {
+  width: 16px; height: 16px;
+  stroke: currentColor;
+}
+
+.task-card:hover .task-delete { opacity: 1; }
+.task-delete:hover { color: var(--danger); }
+
+/* ─────────────────────────────────────────
+   CLEAR BUTTON
+───────────────────────────────────────── */
+.clear-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.btn-clear {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.btn-clear:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ─────────────────────────────────────────
+   EMPTY STATE
+───────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.empty-sub {
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 300;
+  opacity: 0.7;
+}
+
+/* ─────────────────────────────────────────
+   CARD ENTRANCE ANIMATION
+───────────────────────────────────────── */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-enter {
+  animation: cardIn 0.35s ease both;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .header-title { font-size: 2.6rem; }
+  .task-date    { display: none; }
+}
